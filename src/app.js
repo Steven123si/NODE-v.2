@@ -1,6 +1,7 @@
 const express = require('express');
 const userRoutes = require('./route/routeusers');
 const taskRoutes = require('./route/task');
+const { task } = require('./prisma');
 
 const app = express();
 const PORT = 3000;
@@ -14,7 +15,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/', userRoutes);
-app.use('/', taskRoutes);
+app.use('/', task, taskRoutes);
 
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
